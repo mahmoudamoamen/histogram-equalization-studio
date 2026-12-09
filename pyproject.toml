@@ -1,0 +1,22 @@
+[project]
+name = "dip"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mahmoud Moamen", email = "mahmoud.a.moamen" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pathlib>=1.0.1",
+]
+
+[project.scripts]
+dip = "dip:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
