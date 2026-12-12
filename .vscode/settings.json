@@ -1,8 +1,15 @@
 {
   "cSpell.words": [
+    "clahe",
+    "cmap",
+    "figsize",
+    "imshow",
+    "ksize",
     "matplotlib",
     "numpy",
     "pyproject",
-    "Tkinter"
+    "Tkinter",
+    "vmax",
+    "vmin"
   ]
 }
