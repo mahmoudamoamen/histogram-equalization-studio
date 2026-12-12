@@ -2,8 +2,6 @@
 
 A simple Python desktop application built as a practical project for a **Digital Image Processing** course. It focuses on improving local contrast in low-contrast and medical images without amplifying noise, using OpenCV, Matplotlib, and Tkinter.
 
-## Preview
-
 ![Histogram Equalization Studio Preview](assets/preview.png)
 
 ## Techniques Implemented
