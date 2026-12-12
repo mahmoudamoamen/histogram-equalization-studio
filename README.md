@@ -36,7 +36,7 @@ histogram-equalization-studio/
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/histogram-equalization-studio.git
+   git clone https://github.com/mahmoudamoamen/histogram-equalization-studio.git
    cd histogram-equalization-studio
    ```
 
