@@ -2,6 +2,10 @@
 
 A simple Python desktop application built as a practical project for a **Digital Image Processing** course. It focuses on improving local contrast in low-contrast and medical images without amplifying noise, using OpenCV, Matplotlib, and Tkinter.
 
+## Preview
+
+![Histogram Equalization Studio Preview](assets/preview.png)
+
 ## Techniques Implemented
 
 - **Global Histogram Equalization:** Redistributes pixel intensities across the full dynamic range.
@@ -13,14 +17,20 @@ A simple Python desktop application built as a practical project for a **Digital
 
 - Simple and interactive Tkinter GUI with live `2x2` side-by-side comparison (Original vs. Enhanced image and their intensity histograms).
 - Load any standard image format (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.tif`, `.webp`).
+- Includes sample low-contrast and medical test images inside `assets/images/`.
 - Export and save processed images directly from the interface.
 
 ## Project Structure
 
 ```text
 histogram-equalization-studio/
-├── equalization.py   # Core image processing and histogram functions
-├── GUI.py            # Tkinter user interface and Matplotlib visualization
+├── assets/
+│   ├── images/             # Sample test images
+│   └── preview.png         # Application screenshot
+├── src/
+│   ├── equalization.py     # Core image processing and histogram functions
+│   └── GUI.py              # Tkinter user interface and Matplotlib visualization
+├── pyproject.toml
 └── README.md
 ```
 
@@ -36,8 +46,10 @@ histogram-equalization-studio/
    ```bash
    pip install opencv-python numpy matplotlib
    ```
+   *(Or using `uv`: `uv sync`)*
 
 3. **Run the application:**
    ```bash
-   python GUI.py
+   python src/GUI.py
    ```
+   *(Or using `uv`: `uv run src/GUI.py`)*
