@@ -1,0 +1,43 @@
+# Histogram Equalization Studio
+
+A simple Python desktop application built as a practical project for a **Digital Image Processing** course. It focuses on improving local contrast in low-contrast and medical images without amplifying noise, using OpenCV, Matplotlib, and Tkinter.
+
+## Techniques Implemented
+
+- **Global Histogram Equalization:** Redistributes pixel intensities across the full dynamic range.
+- **CLAHE (Contrast Limited Adaptive Histogram Equalization):** Enhances local contrast in small regions while limiting noise amplification.
+- **Median + Global Equalization:** Applies median filtering prior to global equalization to suppress salt-and-pepper noise.
+- **Median + CLAHE:** Combines median noise reduction with adaptive local contrast enhancement.
+
+## Features
+
+- Simple and interactive Tkinter GUI with live `2x2` side-by-side comparison (Original vs. Enhanced image and their intensity histograms).
+- Load any standard image format (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.tif`, `.webp`).
+- Export and save processed images directly from the interface.
+
+## Project Structure
+
+```text
+histogram-equalization-studio/
+├── equalization.py   # Core image processing and histogram functions
+├── GUI.py            # Tkinter user interface and Matplotlib visualization
+└── README.md
+```
+
+## Setup & Usage
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/histogram-equalization-studio.git
+   cd histogram-equalization-studio
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install opencv-python numpy matplotlib
+   ```
+
+3. **Run the application:**
+   ```bash
+   python GUI.py
+   ```
