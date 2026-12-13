@@ -99,6 +99,14 @@ def median_clahe_equalizer(
     return clahe_equalizer(filtered_img, clip_limit=clip_limit, tile_size=tile_size)
 
 
+ENHANCEMENT_METHODS = {
+    "Normal Equalization": normal_equalizer,
+    "CLAHE": clahe_equalizer,
+    "Median + Equalization": median_equalization,
+    "Median + CLAHE": median_clahe_equalizer,
+}
+
+
 if __name__ == "__main__":
     original_img = image_fetch("assets/images/x-ray.png")
     original_hist = calculate_histogram(original_img)

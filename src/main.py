@@ -8,11 +8,9 @@ from matplotlib.figure import Figure
 import numpy as np
 
 from enhancement import (
+    ENHANCEMENT_METHODS,
     calculate_histogram,
-    clahe_equalizer,
     image_fetch,
-    median_equalization,
-    normal_equalizer,
 )
 
 
@@ -50,7 +48,7 @@ class EqualizationGUI:
         algorithm_combo = ttk.Combobox(
             controls_frame,
             textvariable=self.algorithm_var,
-            values=["Normal Equalization", "CLAHE", "Median + Equalization"],
+            values=list(ENHANCEMENT_METHODS.keys()),
             state="readonly",
         )
         algorithm_combo.pack(fill=tk.X, pady=(2, 14))
@@ -116,16 +114,9 @@ class EqualizationGUI:
         assert self.original_img is not None
         algorithm = self.algorithm_var.get()
 
-        if algorithm == "Normal Equalization":
-            modified_img, modified_hist = normal_equalizer(img=self.original_img)
-            return modified_img, modified_hist, "Equalized Image"
-
-        if algorithm == "Median + Equalization":
-            modified_img, modified_hist = median_equalization(img=self.original_img)
-            return modified_img, modified_hist, "Median Equalized Image"
-
-        modified_img, modified_hist = clahe_equalizer(img=self.original_img)
-        return modified_img, modified_hist, "CLAHE Image"
+        equalizer_fn = ENHANCEMENT_METHODS[algorithm]
+        modified_img, modified_hist = equalizer_fn(img=self.original_img)
+        return modified_img, modified_hist, f"{algorithm} Image"
 
     def _render_empty_canvas(self) -> None:
         self.figure.clear()
