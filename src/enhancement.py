@@ -78,27 +78,29 @@ def clahe_equalizer(
     return clahe_img, calculate_histogram(clahe_img)
 
 
+def median_filter(img: np.ndarray, ksize: int = 3) -> np.ndarray:
+    """Apply median filtering to remove noise."""
+    return cv.medianBlur(img, ksize=ksize)
+
+
 def median_equalization(
     img: np.ndarray, ksize: int = 3
 ) -> tuple[np.ndarray, np.ndarray]:
     """Apply median filtering followed by global histogram equalization."""
-    filtered_img = cv.medianBlur(img, ksize=ksize)
-    equalized_img = cv.equalizeHist(filtered_img)
-    return equalized_img, calculate_histogram(equalized_img)
+    filtered_img = median_filter(img, ksize=ksize)
+    return normal_equalizer(filtered_img)
 
 
 def median_clahe_equalizer(
     img: np.ndarray, ksize: int = 3, clip_limit: float = 2.0, tile_size: int = 8
 ) -> tuple[np.ndarray, np.ndarray]:
     """Apply median filtering first to remove noise, then CLAHE for local contrast."""
-    filtered_img = cv.medianBlur(img, ksize=ksize)
-    clahe = cv.createCLAHE(clipLimit=clip_limit, tileGridSize=(tile_size, tile_size))
-    enhanced_img = clahe.apply(filtered_img)
-    return enhanced_img, calculate_histogram(enhanced_img)
+    filtered_img = median_filter(img, ksize=ksize)
+    return clahe_equalizer(filtered_img, clip_limit=clip_limit, tile_size=tile_size)
 
 
 if __name__ == "__main__":
-    original_img = image_fetch("src/photos/rush_hour.jpg")
+    original_img = image_fetch("assets/images/x-ray.png")
     original_hist = calculate_histogram(original_img)
 
     enhanced_img, enhanced_hist = median_clahe_equalizer(original_img)

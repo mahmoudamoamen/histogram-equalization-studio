@@ -7,7 +7,10 @@
     "ksize",
     "matplotlib",
     "numpy",
+    "padx",
+    "pady",
     "pyproject",
+    "tkagg",
     "Tkinter",
     "vmax",
     "vmin"

@@ -7,7 +7,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 import numpy as np
 
-from equalization import (
+from enhancement import (
     calculate_histogram,
     clahe_equalizer,
     image_fetch,
