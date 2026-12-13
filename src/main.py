@@ -10,7 +10,7 @@ import numpy as np
 from enhancement import (
     ENHANCEMENT_METHODS,
     calculate_histogram,
-    image_fetch,
+    fetch_image,
 )
 
 
@@ -65,7 +65,7 @@ class EqualizationGUI:
         status_bar.pack(side=tk.BOTTOM, fill=tk.X)
 
     def _load_image_from_path(self, path: Path) -> None:
-        img = image_fetch(path)
+        img = fetch_image(path)
         self.original_img = img
         self.original_hist = calculate_histogram(img)
         self.current_path = path.resolve()

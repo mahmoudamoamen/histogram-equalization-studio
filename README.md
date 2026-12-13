@@ -26,8 +26,8 @@ histogram-equalization-studio/
 │   ├── images/             # Sample test images
 │   └── preview.png         # Application screenshot
 ├── src/
-│   ├── equalization.py     # Core image processing and histogram functions
-│   └── GUI.py              # Tkinter user interface and Matplotlib visualization
+│   ├── enhancement.py      # Core image processing and histogram functions
+│   └── main.py             # Tkinter user interface and Matplotlib visualization
 ├── pyproject.toml
 └── README.md
 ```

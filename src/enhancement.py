@@ -10,7 +10,7 @@ except Exception:
     pass
 
 
-def image_fetch(path: str | Path) -> np.ndarray:
+def fetch_image(path: str | Path) -> np.ndarray:
     """Load an image from a path as a uint8 grayscale OpenCV array."""
     resolved_path = Path(path).resolve()
     if not resolved_path.exists():
@@ -34,7 +34,7 @@ def calculate_histogram(img: np.ndarray) -> np.ndarray:
     )
 
 
-def image_show(
+def plot_before_after(
     original_data: tuple[np.ndarray, np.ndarray],
     modified_data: tuple[np.ndarray, np.ndarray],
     modified_title: str = "Modified Image",
@@ -63,13 +63,13 @@ def image_show(
     plt.show()
 
 
-def normal_equalizer(img: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def apply_equalization(img: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Apply global histogram equalization."""
     equalized_img = cv.equalizeHist(img)
     return equalized_img, calculate_histogram(equalized_img)
 
 
-def clahe_equalizer(
+def apply_clahe(
     img: np.ndarray, clip_limit: float = 2.0, tile_size: int = 8
 ) -> tuple[np.ndarray, np.ndarray]:
     """Apply Contrast Limited Adaptive Histogram Equalization (CLAHE)."""
@@ -78,41 +78,41 @@ def clahe_equalizer(
     return clahe_img, calculate_histogram(clahe_img)
 
 
-def median_filter(img: np.ndarray, ksize: int = 3) -> np.ndarray:
+def apply_median_filter(img: np.ndarray, ksize: int = 3) -> np.ndarray:
     """Apply median filtering to remove noise."""
     return cv.medianBlur(img, ksize=ksize)
 
 
-def median_equalization(
+def apply_median_equalization(
     img: np.ndarray, ksize: int = 3
 ) -> tuple[np.ndarray, np.ndarray]:
     """Apply median filtering followed by global histogram equalization."""
-    filtered_img = median_filter(img, ksize=ksize)
-    return normal_equalizer(filtered_img)
+    filtered_img = apply_median_filter(img, ksize=ksize)
+    return apply_equalization(filtered_img)
 
 
-def median_clahe_equalizer(
+def apply_median_clahe(
     img: np.ndarray, ksize: int = 3, clip_limit: float = 2.0, tile_size: int = 8
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Apply median filtering first to remove noise, then CLAHE for local contrast."""
-    filtered_img = median_filter(img, ksize=ksize)
-    return clahe_equalizer(filtered_img, clip_limit=clip_limit, tile_size=tile_size)
+    """Apply median filtering followed by CLAHE."""
+    filtered_img = apply_median_filter(img, ksize=ksize)
+    return apply_clahe(filtered_img, clip_limit=clip_limit, tile_size=tile_size)
 
 
 ENHANCEMENT_METHODS = {
-    "Normal Equalization": normal_equalizer,
-    "CLAHE": clahe_equalizer,
-    "Median + Equalization": median_equalization,
-    "Median + CLAHE": median_clahe_equalizer,
+    "Normal Equalization": apply_equalization,
+    "CLAHE": apply_clahe,
+    "Median + Equalization": apply_median_equalization,
+    "Median + CLAHE": apply_median_clahe,
 }
 
 
 if __name__ == "__main__":
-    original_img = image_fetch("assets/images/x-ray.png")
+    original_img = fetch_image("assets/images/x-ray.png")
     original_hist = calculate_histogram(original_img)
 
-    enhanced_img, enhanced_hist = median_clahe_equalizer(original_img)
-    image_show(
+    enhanced_img, enhanced_hist = apply_median_clahe(original_img)
+    plot_before_after(
         original_data=(original_img, original_hist),
         modified_data=(enhanced_img, enhanced_hist),
         modified_title="Median + CLAHE Image",
